@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Seventh Man - Interactive Review</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .nav-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 20px;
+            background: #f8f9fa;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .nav-btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-btn.active {
+            background: #764ba2;
+        }
+
+        .section {
+            display: none;
+            padding: 30px;
+            animation: fadeIn 0.5s;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .review-content {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+
+        .review-content h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .review-content ul {
+            margin-left: 20px;
+        }
+
+        .review-content li {
+            margin-bottom: 8px;
+            color: #34495e;
+        }
+
+        .question-container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s;
+        }
+
+        .question-container:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .question-text {
+            font-size: 1.15em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-right: 10px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            padding: 15px;
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        .option:hover {
+            background: #e9ecef;
+            border-color: #667eea;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 12px;
+            cursor: pointer;
+        }
+
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+            animation: slideDown 0.3s;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #dc3545;
+        }
+
+        .submit-btn {
+            background: #28a745;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4);
+        }
+
+        .submit-btn:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .matching-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .matching-item {
+            padding: 15px;
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .matching-item:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+
+        .matching-item.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .matching-item.matched {
+            background: #28a745;
+            color: white;
+            border-color: #28a745;
+            cursor: default;
+        }
+
+        .drop-zone {
+            min-height: 50px;
+            padding: 15px;
+            background: #fff;
+            border: 2px dashed #667eea;
+            border-radius: 8px;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            transition: all 0.3s;
+        }
+
+        .drop-zone.has-item {
+            border-style: solid;
+            background: #f8f9fa;
+            color: #2c3e50;
+        }
+
+        .draggable-item {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border-radius: 20px;
+            margin: 5px;
+            cursor: move;
+            transition: all 0.3s;
+            user-select: none;
+        }
+
+        .draggable-item:hover {
+            background: #5568d3;
+            transform: scale(1.05);
+        }
+
+        .draggable-bank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            min-height: 80px;
+            justify-content: center;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s;
+            width: 0%;
+        }
+
+        .score-display {
+            text-align: center;
+            font-size: 1.3em;
+            color: #2c3e50;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5em;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+            }
+
+            .nav-btn {
+                width: 100%;
+            }
+
+            .matching-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 20px;
+            }
+        }
+
+        .true-false-container {
+            display: flex;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .tf-option {
+            flex: 1;
+            padding: 20px;
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: all 0.3s;
+        }
+
+        .tf-option:hover {
+            background: #e9ecef;
+            border-color: #667eea;
+        }
+
+        .tf-option.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .cloze-sentence {
+            font-size: 1.1em;
+            line-height: 2;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .blank {
+            display: inline-block;
+            min-width: 120px;
+            padding: 5px 10px;
+            border-bottom: 2px solid #667eea;
+            margin: 0 5px;
+            text-align: center;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>The Seventh Man</h1>
+            <p>Interactive Review & Quiz</p>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="nav-btn active" onclick="showSection('plot')">Plot</button>
+            <button class="nav-btn" onclick="showSection('characters')">Characters</button>
+            <button class="nav-btn" onclick="showSection('setting')">Setting & Mood</button>
+            <button class="nav-btn" onclick="showSection('themes')">Themes</button>
+            <button class="nav-btn" onclick="showSection('symbols')">Symbols</button>
+            <button class="nav-btn" onclick="showSection('literary')">Literary Devices</button>
+        </div>
+
+        <!-- PLOT SECTION -->
+        <div id="plot" class="section active">
+            <div class="review-content">
+                <h3>📖 Plot Summary</h3>
+                <ul>
+                    <li>10-year-old narrator and friend K go to beach during typhoon's calm eye</li>
+                    <li>Narrator runs from wave but abandons K, who drowns</li>
+                    <li>Haunted by guilt for 40 years; avoids water, never marries</li>
+                    <li>Discovers K's paintings; realizes memories were distorted</li>
+                    <li>Returns to beach, faces fear, finds liberation</li>
+                </ul>
+            </div>
+
+            <h3 style="margin-bottom: 20px; color: #2c3e50;">Test Your Knowledge</h3>
+            <div class="progress-bar">
+                <div class="progress-fill" id="plot-progress"></div>
+            </div>
+            <div class="score-display" id="plot-score">Score: 0/5</div>
+
+            <!-- Q1: MC -->
+            <div class="question-container">
+                <div class="question-text">
+                    <span class="question-number">Q1</span>
+                    What happens to K during the typhoon?
+                </div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="plot-q1" value="A">
+                        He runs away with the narrator
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="plot-q1" value="B">
+                        He is swept away by the wave and drowns
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="plot-q1" value="C">
+                        He stays safely at home
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="plot-q1" value="D">
+                        He saves the narrator from the wave
+                    </label>
+                </div>
+                <button class="submit-btn" onclick="checkAnswer('plot-q1', 'B', 'plot', 0)">Submit Answer</button>
+                <div class="feedback" id="plot-q1-feedback"></div>
+            </div>
+
+            <!-- Q2: True/False -->
+            <div class="question-container">
+                <div class="question-text">
+                    <span class="question-number">Q2</span>
+                    The narrator stays in his hometown after K's death.
+                </div>
+                <div class="true-false-container">
+                    <div class="tf-option" onclick="selectTF('plot-q2', 'true')">
+                        ✓ TRUE
+                    </div>
+                    <div class="tf-option" onclick="selectTF('plot-q2', 'false')">
+                        ✗ FALSE
+                    </div>
+                </div>
+                <button class="submit-btn" onclick="checkTF('plot-q2', 'false', 'plot', 1)">Submit Answer</button>
+                <div class="feedback" id="plot-q2-feedback"></div>
+            </div>
+
+            <!-- Q3: MC -->
+            <div class="question-container">
+                <div class="question-text">
+                    <span class="question-number">Q3</span>
+                    How long does the narrator avoid the ocean?
+                </div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="plot-q3" value="A">
+                        10 years
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="plot-q3" value="B">
+                        20 years
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="plot-q3" value="C">
+                        40 years
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="plot-q3" value="D">
+                        5 years
+                    </label>
+                </div>
+                <button class="submit-btn" onclick="checkAnswer('plot-q3', 'C', 'plot', 2)">Submit Answer</button>
+                <div class="feedback" id="plot-q3-feedback"></div>
+            </div>
+
+            <!-- Q4: Cloze -->
+            <div class="question-container">
+                <div class="question-text">
+                    <span class="question-number">Q4</span>
+                    Complete the sentence:
+                </div>
+                <div class="cloze-sentence">
+                    The narrator finally returns to the beach after discovering K's <span class="blank" id="plot-blank-1">_____</span>.
+                </div>
+                <div class="draggable-bank" id="plot-q4-bank">
+                    <span class="draggable-item" draggable="true" data-value="paintings">paintings</span>
+                    <span class="draggable-item" draggable="true" data-value="letters">letters</span>
+                    <span class="draggable-item" draggable="true" data-value="diary">diary</span>
+                </div>
+                <button class="submit-btn" onclick="checkCloze('plot-q4', 'paintings', 'plot', 3)">Submit Answer</button>
+                <div class="feedback" id="plot-q4-feedback"></div>
+            </div>
+
+            <!-- Q5: MC -->
+            <div class="question-container">
+                <div class="question-text">
+                    <span class="question-number">Q5</span>
+                    What does the narrator realize about his memory of K in the wave?
+                </div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="plot-q5" value="A">
+                        K was actually smiling happily
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="plot-q5" value="B">
+                        His fear had distorted what really happened
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="plot-q5" value="C">
+                        K was angry at him
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="plot-q5" value="D">
+                        He never saw K in the wave
+                    </label>
+                </div>
+                <button class="submit-btn" onclick="checkAnswer('plot-q5', 'B', 'plot', 4)">Submit Answer</button>
+                <div class="feedback" id="plot-q5-feedback"></div>
+            </div>
+        </div>
+
+        <!-- CHARACTERS SECTION -->
+        <div id="characters" class="section">
+            <div class="review-content">
+                <h3>👥 Characters</h3>
+                <ul>
+                    <li><strong>Seventh Man (narrator):</strong> Mid-50s, guilt-ridden survivor</li>
+                    <li><strong>K:</strong> Best friend, frail, talented artist, killed by wave</li>
+                    <li>K had speech impediment but extraordinary painting talent</li>
+                    <li>Narrator protected K like a little brother</li>
+                </ul>
+            </div>
+
+            <h3 style="margin-bottom: 20px; color: #2c3e50;">Test Your Knowledge</h3>
+            <div class="progress-bar">
+                <div class="progress-fill" id="characters-progress"></div>
+            </div>
+            <div class="score-display" id="characters-score">Score: 0/5</div>
+
+            <!-- Q1: MC -->
+            <div class="question-container">
+                <div class="question-text">
+                    <span class="question-number">Q1</span>
+                    What special talent did K have?
+                </div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="char-q1" value="A">
+                        Playing music
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="char-q1" value="B">
+                        Writing poetry
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="char-q1" value="C">
+                        Painting seascapes
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="char-q1" value="D">
+                        Swimming
+                    </label>
+                </div>
+                <button class="submit-btn" onclick="checkAnswer('char-q1', 'C', 'characters', 0)">Submit Answer</button>
+                <div class="feedback" id="char-q1-feedback"></div>
+            </div>
+
+            <!-- Q2: Matching -->
+            <div class="question-container">
+                <div class="question-text">
+                    <span class="question-number">Q2</span>
+                    Match the character to their description:
+                </div>
+                <div id="char-matching">
+                    <div style="margin: 15px 0;">
+                        <strong>Seventh Man:</strong>
+                        <div class="drop-zone" data-match="survivor" id="match-1">Click an option below</div>
+                    </div>
+                    <div style="margin: 15px 0;">
+                        <strong>K:</strong>
+                        <div class="drop-zone" data-match="artist" id="match-2">Click an option below</div>
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap;">
+                        <div class="matching-item" data-value="survivor" onclick="selectMatch(this, 'survivor')">
+                            Guilt-ridden survivor, mid-50s
+                        </div>
+                        <div class="matching-item" data-value="artist" onclick="selectMatch(this, 'artist')">
+                            Frail, talented artist
+                        </div>
+                    </div>
+                </div>
+                <button class="submit-btn" onclick="checkMatching('char-q2', 'characters', 1)">Submit Answer</button>
+                <div class="feedback" id="char-q2-feedback"></div>
+            </div>
+
+            <!-- Q3: True/False -->
+            <div class="question-container">
+                <div class="question-text">
+                    <span class="question-number">Q3</span>
+                    K had a speech impediment that made others underestimate him.
+                </div>
+                <div class="true-false-container">
+                    <div class="tf-option" onclick="selectTF('char-q3', 'true')">
+                        ✓ TRUE
+                    </div>
+                    <div class="tf-option" onclick="selectTF('char-q3', 'false')">
+                        ✗ FALSE
+                    </div>
+                </div>
+                <button class="submit-btn" onclick="checkTF('char-q3', 'true', 'characters', 2)">Submit Answer</button>
+                <div class="feedback" id="char-q3-feedback"></div>
+            </div>
+
+            <!-- Q4: MC -->
+            <div class="question-container">
+                <div class="question-text">
+                    <span class="question-number">Q4</span>
+                    How did the narrator feel about K?
+                </div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="char-q4" value="A">
+                        He was jealous of K's talent
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="char-q4" value="B">
+                        He barely knew K
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="char-q4" value="C">
+                        He protected K like a little brother
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="char-q4" value="D">
+                        He disliked K
+                    </label>
+                </div>
+                <button class="submit-btn" onclick="checkAnswer('char-q4', 'C', 'characters', 3)">Submit Answer</button>
+                <div class="feedback" id="char-q4-feedback"></div>
+            </div>
+
+            <!-- Q5: Cloze -->
+            <div class="question-container">
+                <div class="question-text">
+                    <span class="question-number">Q5</span>
+                    Complete the sentence:
+                </div>
+                <div class="cloze-sentence">
+                    The narrator and K were like <span class="blank" id="char-blank-1">_____</span> and never fought during their friendship.
+                </div>
+                <div class="draggable-bank" id="char-q5-bank">
+                    <span class="draggable-item" draggable="true" data-value="brothers">brothers</span>
+                    <span class="draggable-item" draggable="true" data-value="strangers">strangers</span>
+                    <span class="draggable-item" draggable="true" data-value="rivals">rivals</span>
+                </div>
+                <button class="submit-btn" onclick="checkCloze('char-q5', 'brothers', 'characters', 4)">Submit Answer</button>
+                <div class="feedback" id="char-q5-feedback"></div>
+            </div>
+        </div>
+
+        <!-- SETTING & MOOD SECTION -->
+        <div id="setting" class="section">
+            <div class="review-content">
+                <h3>🌍 Setting & Mood</h3>
+                <ul>
+                    <li><strong>Frame story:</strong> Night gathering, people in circle listening</li>
+                    <li><strong>Interior story:</strong> Small beach town in Japan; beach during typhoon's eye</li>
+                    <li><strong>Later:</strong> Nagano mountains (where narrator lives as adult)</li>
+                    <li><strong>Mood:</strong> Serious/confessional → quiet/scary → terrifying → heavy/sad → peaceful but sad</li>
+                </ul>
+            </div>
+
+            <h3 style="margin-bottom: 20px; color: #2c3e50;">Test Your Knowledge</h3>
+            <div class="progress-bar">
+                <div class="progress-fill" id="setting-progress"></div>
+            </div>
+            <div class="score-display" id="setting-score">Score: 0/5</div>
+
+            <!-- Q1: True/False -->
+            <div class="question-container">
+                <div class="question-text">
+                    <span class="question-number">Q1</span>
+                    The frame story takes place during the daytime.
+                </div>
+                <div class="true-false-container">
+                    <div class="tf-option" onclick="selectTF('setting-q1', 'true')">
+                        ✓ TRUE
+                    </div>
+                    <div class="tf-option" onclick="selectTF('setting-q1', 'false')">
+                        ✗ FALSE
+                    </div>
+                </div>
+                <button class="submit-btn" onclick="checkTF('setting-q1', 'false', 'setting', 0)">Submit Answer</button>
+                <div class="feedback" id="setting-q1-feedback"></div>
+            </div>
+
+            <!-- Q2: MC -->
+            <div class="question-container">
+                <div class="question-text">
+                    <span class="question-number">Q2</span>
+                    Where does the narrator move after K's death?
+                </div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="setting-q2" value="A">
+                        Tokyo
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="setting-q2" value="B">
+                        Another beach town
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="setting-q2" value="C">
+                        He stays in his hometown
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="setting-q2" value="D">
+                        Nagano mountains
+                    </label>
+                </div>
+                <button class="submit-btn" onclick="checkAnswer('setting-q2', 'D', 'setting', 1)">Submit Answer</button>
+                <div class="feedback" id="setting-q2-feedback"></div>
+            </div>
+
+            <!-- Q3: Cloze -->
+            <div class="question-container">
+                <div class="question-text">
+                    <span class="question-number">Q3</span>
+                    Complete the sentence:
+                </div>
+                <div class="cloze-sentence">
+                    The tragic event happens during the calm <span class="blank" id="setting-blank-1">_____</span> of the typhoon.
+                </div>
+                <div class="draggable-bank" id="setting-q3-bank">
+                    <span class="draggable-item" draggable="true" data-value="eye">eye</span>
+                    <span class="draggable-item" draggable="true" data-value="beginning">beginning</span>
+                    <span class="draggable-item" draggable="true" data-value="end">end</span>
+                </div>
+                <button class="submit-btn" onclick="checkCloze('setting-q3', 'eye', 'setting', 2)">Submit Answer</button>
+                <div class="feedback" id="setting-q3-feedback"></div>
+            </div>
+
+            <!-- Q4: MC -->
+            <div class="question-container">
+                <div class="question-text">
+                    <span class="question-number">Q4</span>
+                    What is the mood during the typhoon scene?
+                </div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="setting-q4" value="A">
+                        Happy and exciting
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="setting-q4" value="B">
+                        Eerie calm shifting to terrifying
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="setting-q4" value="C">
+                        Peaceful and relaxing
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="setting-q4" value="D">
+                        Boring and uneventful
+                    </label>
+                </div>
+                <button class="submit-btn" onclick="checkAnswer('setting-q4', 'B', 'setting', 3)">Submit Answer</button>
+                <div class="feedback" id="setting-q4-feedback"></div>
+            </div>
+
+            <!-- Q5: Matching -->
+            <div class="question-container">
+                <div class="question-text">
+                    <span class="question-number">Q5</span>
+                    Match the setting to its significance:
+                </div>
+                <div id="setting-matching">
+                    <div style="margin: 15px 0;">
+                        <strong>Beach town:</strong>
+                        <div class="drop-zone" data-match="trauma" id="setting-match-1">Click an option below</div>
+                    </div>
+                    <div style="margin: 15px 0;">
+                        <strong>Nagano mountains:</strong>
+                        <div class="drop-zone" data-match="escape" id="setting-match-2">Click an option below</div>
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap;">
+                        <div class="matching-item" data-value="trauma" onclick="selectMatch(this, 'trauma')">
+                            Where traumatic event occurred
+                        </div>
+                        <div class="matching-item" data-value="escape" onclick="selectMatch(this, 'escape')">
+                            Where narrator escapes from water
+                        </div>
+                    </div>
+                </div>
+                <button class="submit-btn" onclick="checkMatching('setting-q5', 'setting', 4)">Submit Answer</button>
+                <div class="feedback" id="setting-q5-feedback"></div>
+            </div>
+        </div>
+
+        <!-- THEMES SECTION -->
+        <div id="themes" class="section">
+            <div class="review-content">
+                <h3>💭 Themes</h3>
+                <ul>
+                    <li><strong>Fear & Trauma:</strong> Unconfronted fear controls life; avoidance worse than fear</li>
+                    <li><strong>Guilt & Responsibility:</strong> Childhood guilt distorts memory; prevents living fully</li>
+                    <li><strong>Friendship & Loss:</strong> Deep connection; losing friend = losing part of self</li>
+                </ul>
+            </div>
+
+            <h3 style="margin-bottom: 20px; color: #2c3e50;">Test Your Knowledge</h3>
+            <div class="progress-bar">
+                <div class="progress-fill" id="themes-progress"></div>
+            </div>
+            <div class="score-display" id="themes-score">Score: 0/5</div>
+
+            <!-- Q1: MC -->
+            <div class="question-container">
+                <div class="question-text">
+                    <span class="question-number">Q1</span>
+                    What is the main message about fear in the story?
+                </div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="themes-q1" value="A">
+                        Fear is not real
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="themes-q1" value="B">
+                        Avoiding fear is worse than fear itself
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="themes-q1" value="C">
+                        Fear always goes away with time
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="themes-q1" value="D">
+                        Fear should be ignored
+                    </label>
+                </div>
+                <button class="submit-btn" onclick="checkAnswer('themes-q1', 'B', 'themes', 0)">Submit Answer</button>
+                <div class="feedback" id="themes-q1-feedback"></div>
+            </div>
+
+            <!-- Q2: Cloze -->
+            <div class="question-container">
+                <div class="question-text">
+                    <span class="question-number">Q2</span>
+                    Complete the sentence:
+                </div>
+                <div class="cloze-sentence">
+                    The narrator's <span class="blank" id="themes-blank-1">_____</span> prevents him from marrying or returning home for 40 years.
+                </div>
+                <div class="draggable-bank" id="themes-q2-bank">
+                    <span class="draggable-item" draggable="true" data-value="guilt">guilt</span>
+                    <span class="draggable-item" draggable="true" data-value="anger">anger</span>
+                    <span class="draggable-item" draggable="true" data-value="happiness">happiness</span>
+                </div>
+                <button class="submit-btn" onclick="checkCloze('themes-q2', 'guilt', 'themes', 1)">Submit Answer</button>
+                <div class="feedback" id="themes-q2-feedback"></div>
+            </div>
+
+            <!-- Q3: True/False -->
+            <div class="question-container">
+                <div class="question-text">
+                    <span class="question-number">Q3</span>
+                    The story suggests that losing a close friend means losing part of yourself.
+                </div>
+                <div class="true-false-container">
+                    <div class="tf-option" onclick="selectTF('themes-q3', 'true')">
+                        ✓ TRUE
+                    </div>
+                    <div class="tf-option" onclick="selectTF('themes-q3', 'false')">
+                        ✗ FALSE
+                    </div>
+                </div>
+                <button class="submit-btn" onclick="checkTF('themes-q3', 'true', 'themes', 2)">Submit Answer</button>
+                <div class="feedback" id="themes-q3-feedback"></div>
+            </div>
+
+            <!-- Q4: MC -->
+            <div class="question-container">
+                <div class="question-text">
+                    <span class="question-number">Q4</span>
+                    What does the narrator say about "precious years"?
+                </div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="themes-q4" value="A">
+                        They can easily be recovered
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="themes-q4" value="B">
+                        They don't matter much
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="themes-q4" value="C">
+                        They were happy years
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="themes-q4" value="D">
+                        They can never be replaced
+                    </label>
+                </div>
+                <button class="submit-btn" onclick="checkAnswer('themes-q4', 'D', 'themes', 3)">Submit Answer</button>
+                <div class="feedback" id="themes-q4-feedback"></div>
+            </div>
+
+            <!-- Q5: Matching -->
+            <div class="question-container">
+                <div class="question-text">
+                    <span class="question-number">Q5</span>
+                    Match the theme to its message:
+                </div>
+                <div id="themes-matching">
+                    <div style="margin: 15px 0;">
+                        <strong>Fear & Trauma:</strong>
+                        <div class="drop-zone" data-match="avoidance" id="themes-match-1">Click an option below</div>
+                    </div>
+                    <div style="margin: 15px 0;">
+                        <strong>Friendship & Loss:</strong>
+                        <div class="drop-zone" data-match="connection" id="themes-match-2">Click an option below</div>
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap;">
+                        <div class="matching-item" data-value="avoidance" onclick="selectMatch(this, 'avoidance')">
+                            Avoidance controls your life
+                        </div>
+                        <div class="matching-item" data-value="connection" onclick="selectMatch(this, 'connection')">
+                            Deep connection affects identity
+                        </div>
+                    </div>
+                </div>
+                <button class="submit-btn" onclick="checkMatching('themes-q5', 'themes', 4)">Submit Answer</button>
+                <div class="feedback" id="themes-q5-feedback"></div>
+            </div>
+        </div>
+
+        <!-- SYMBOLS SECTION -->
+        <div id="symbols" class="section">
+            <div class="review-content">
+                <h3>🔮 Symbols</h3>
+                <ul>
+                    <li><strong>Wave/Sea:</strong> Fear itself - overwhelming, powerful; facing waves = facing fear</li>
+                    <li><strong>Typhoon:</strong> Life's unexpected dangers; calm "eye" creates false safety</li>
+                    <li><strong>K's Paintings:</strong> Memory and healing; show beach as beautiful; key to recovery</li>
+                </ul>
+            </div>
+
+            <h3 style="margin-bottom: 20px; color: #2c3e50;">Test Your Knowledge</h3>
+            <div class="progress-bar">
+                <div class="progress-fill" id="symbols-progress"></div>
+            </div>
+            <div class="score-display" id="symbols-score">Score: 0/5</div>
+
+            <!-- Q1: MC -->
+            <div class="question-container">
+                <div class="question-text">
+                    <span class="question-number">Q1</span>
+                    What does the wave symbolize?
+                </div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="symbols-q1" value="A">
+                        The beauty of nature
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="symbols-q1" value="B">
+                        Childhood memories
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="symbols-q1" value="C">
+                        Fear itself - overwhelming and powerful
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="symbols-q1" value="D">
+                        Friendship
+                    </label>
+                </div>
+                <button class="submit-btn" onclick="checkAnswer('symbols-q1', 'C', 'symbols', 0)">Submit Answer</button>
+                <div class="feedback" id="symbols-q1-feedback"></div>
+            </div>
+
+            <!-- Q2: True/False -->
+            <div class="question-container">
+                <div class="question-text">
+                    <span class="question-number">Q2</span>
+                    K's paintings help the narrator begin his healing process.
+                </div>
+                <div class="true-false-container">
+                    <div class="tf-option" onclick="selectTF('symbols-q2', 'true')">
+                        ✓ TRUE
+                    </div>
+                    <div class="tf-option" onclick="selectTF('symbols-q2', 'false')">
+                        ✗ FALSE
+                    </div>
+                </div>
+                <button class="submit-btn" onclick="checkTF('symbols-q2', 'true', 'symbols', 1)">Submit Answer</button>
+                <div class="feedback" id="symbols-q2-feedback"></div>
+            </div>
+
+            <!-- Q3: Matching -->
+            <div class="question-container">
+                <div class="question-text">
+                    <span class="question-number">Q3</span>
+                    Match the symbol to its meaning:
+                </div>
+                <div id="symbols-matching">
+                    <div style="margin: 15px 0;">
+                        <strong>Typhoon's calm eye:</strong>
+                        <div class="drop-zone" data-match="false-safety" id="symbols-match-1">Click an option below</div>
+                    </div>
+                    <div style="margin: 15px 0;">
+                        <strong>K's paintings:</strong>
+                        <div class="drop-zone" data-match="healing" id="symbols-match-2">Click an option below</div>
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap;">
+                        <div class="matching-item" data-value="false-safety" onclick="selectMatch(this, 'false-safety')">
+                            False safety before danger
+                        </div>
+                        <div class="matching-item" data-value="healing" onclick="selectMatch(this, 'healing')">
+                            Memory and healing
+                        </div>
+                    </div>
+                </div>
+                <button class="submit-btn" onclick="checkMatching('symbols-q3', 'symbols', 2)">Submit Answer</button>
+                <div class="feedback" id="symbols-q3-feedback"></div>
+            </div>
+
+            <!-- Q4: Cloze -->
+            <div class="question-container">
+                <div class="question-text">
+                    <span class="question-number">Q4</span>
+                    Complete the sentence:
+                </div>
+                <div class="cloze-sentence">
+                    When the narrator finally walks into the <span class="blank" id="symbols-blank-1">_____</span> at the end, it symbolizes facing his fear.
+                </div>
+                <div class="draggable-bank" id="symbols-q4-bank">
+                    <span class="draggable-item" draggable="true" data-value="surf">surf</span>
+                    <span class="draggable-item" draggable="true" data-value="house">house</span>
+                    <span class="draggable-item" draggable="true" data-value="forest">forest</span>
+                </div>
+                <button class="submit-btn" onclick="checkCloze('symbols-q4', 'surf', 'symbols', 3)">Submit Answer</button>
+                <div class="feedback" id="symbols-q4-feedback"></div>
+            </div>
+
+            <!-- Q5: MC -->
+            <div class="question-container">
+                <div class="question-text">
+                    <span class="question-number">Q5</span>
+                    What do K's paintings show about the beach?
+                </div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="symbols-q5" value="A">
+                        It is a dangerous place
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="symbols-q5" value="B">
+                        It is beautiful, not just frightening
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="symbols-q5" value="C">
+                        It should be avoided forever
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="symbols-q5" value="D">
+                        It has changed completely
+                    </label>
+                </div>
+                <button class="submit-btn" onclick="checkAnswer('symbols-q5', 'B', 'symbols', 4)">Submit Answer</button>
+                <div class="feedback" id="symbols-q5-feedback"></div>
+            </div>
+        </div>
+
+        <!-- LITERARY DEVICES SECTION -->
+        <div id="literary" class="section">
+            <div class="review-content">
+                <h3>✍️ Literary Devices</h3>
+                <ul>
+                    <li><strong>Personification:</strong> "waves were alive...planning to grab me"</li>
+                    <li><strong>Simile:</strong> "wave like a huge snake...poised to strike"</li>
+                    <li><strong>Metaphor:</strong> nightmares "like debt collectors at the door"</li>
+                    <li><strong>Foreshadowing:</strong> "something ominous...reptile's skin"</li>
+                    <li><strong>Imagery:</strong> "rain beat...like handfuls of sand"</li>
+                </ul>
+            </div>
+
+            <h3 style="margin-bottom: 20px; color: #2c3e50;">Test Your Knowledge</h3>
+            <div class="progress-bar">
+                <div class="progress-fill" id="literary-progress"></div>
+            </div>
+            <div class="score-display" id="literary-score">Score: 0/5</div>
+
+            <!-- Q1: MC -->
+            <div class="question-container">
+                <div class="question-text">
+                    <span class="question-number">Q1</span>
+                    "The waves were alive and planning to grab me" is an example of:
+                </div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="literary-q1" value="A">
+                        Metaphor
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="literary-q1" value="B">
+                        Simile
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="literary-q1" value="C">
+                        Personification
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="literary-q1" value="D">
+                        Imagery
+                    </label>
+                </div>
+                <button class="submit-btn" onclick="checkAnswer('literary-q1', 'C', 'literary', 0)">Submit Answer</button>
+                <div class="feedback" id="literary-q1-feedback"></div>
+            </div>
+
+            <!-- Q2: Matching -->
+            <div class="question-container">
+                <div class="question-text">
+                    <span class="question-number">Q2</span>
+                    Match the device to the example:
+                </div>
+                <div id="literary-matching">
+                    <div style="margin: 15px 0;">
+                        <strong>"Wave LIKE a huge snake":</strong>
+                        <div class="drop-zone" data-match="simile" id="literary-match-1">Click an option below</div>
+                    </div>
+                    <div style="margin: 15px 0;">
+                        <strong>"Something ominous" (hints danger):</strong>
+                        <div class="drop-zone" data-match="foreshadowing" id="literary-match-2">Click an option below</div>
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap;">
+                        <div class="matching-item" data-value="simile" onclick="selectMatch(this, 'simile')">
+                            Simile
+                        </div>
+                        <div class="matching-item" data-value="foreshadowing" onclick="selectMatch(this, 'foreshadowing')">
+                            Foreshadowing
+                        </div>
+                    </div>
+                </div>
+                <button class="submit-btn" onclick="checkMatching('literary-q2', 'literary', 1)">Submit Answer</button>
+                <div class="feedback" id="literary-q2-feedback"></div>
+            </div>
+
+            <!-- Q3: True/False -->
+            <div class="question-container">
+                <div class="question-text">
+                    <span class="question-number">Q3</span>
+                    A simile uses "like" or "as" to compare two things.
+                </div>
+                <div class="true-false-container">
+                    <div class="tf-option" onclick="selectTF('literary-q3', 'true')">
+                        ✓ TRUE
+                    </div>
+                    <div class="tf-option" onclick="selectTF('literary-q3', 'false')">
+                        ✗ FALSE
+                    </div>
+                </div>
+                <button class="submit-btn" onclick="checkTF('literary-q3', 'true', 'literary', 2)">Submit Answer</button>
+                <div class="feedback" id="literary-q3-feedback"></div>
+            </div>
+
+            <!-- Q4: Cloze -->
+            <div class="question-container">
+                <div class="question-text">
+                    <span class="question-number">Q4</span>
+                    Complete the sentence:
+                </div>
+                <div class="cloze-sentence">
+                    <span class="blank" id="literary-blank-1">_____</span> uses descriptive language to appeal to the five senses.
+                </div>
+                <div class="draggable-bank" id="literary-q4-bank">
+                    <span class="draggable-item" draggable="true" data-value="Imagery">Imagery</span>
+                    <span class="draggable-item" draggable="true" data-value="Metaphor">Metaphor</span>
+                    <span class="draggable-item" draggable="true" data-value="Theme">Theme</span>
+                </div>
+                <button class="submit-btn" onclick="checkCloze('literary-q4', 'Imagery', 'literary', 3)">Submit Answer</button>
+                <div class="feedback" id="literary-q4-feedback"></div>
+            </div>
+
+            <!-- Q5: MC -->
+            <div class="question-container">
+                <div class="question-text">
+                    <span class="question-number">Q5</span>
+                    What literary device compares the excited kids to worried adults during the typhoon?
+                </div>
+                <div class="options">
+                    <label class="option">
+                        <input type="radio" name="literary-q5" value="A">
+                        Simile
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="literary-q5" value="B">
+                        Contrast
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="literary-q5" value="C">
+                        Personification
+                    </label>
+                    <label class="option">
+                        <input type="radio" name="literary-q5" value="D">
+                        Imagery
+                    </label>
+                </div>
+                <button class="submit-btn" onclick="checkAnswer('literary-q5', 'B', 'literary', 4)">Submit Answer</button>
+                <div class="feedback" id="literary-q5-feedback"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // State management
+        const scores = {
+            plot: 0,
+            characters: 0,
+            setting: 0,
+            themes: 0,
+            symbols: 0,
+            literary: 0
+        };
+
+        const answered = {
+            plot: [false, false, false, false, false],
+            characters: [false, false, false, false, false],
+            setting: [false, false, false, false, false],
+            themes: [false, false, false, false, false],
+            symbols: [false, false, false, false, false],
+            literary: [false, false, false, false, false]
+        };
+
+        let matchingState = {};
+        let selectedMatch = null;
+        let clozeAnswers = {};
+
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Multiple Choice Questions
+        function checkAnswer(questionId, correctAnswer, section, index) {
+            if (answered[section][index]) return;
+
+            const selected = document.querySelector(`input[name="${questionId}"]:checked`);
+            if (!selected) {
+                alert('Please select an answer!');
+                return;
+            }
+
+            const feedback = document.getElementById(`${questionId}-feedback`);
+            const options = document.querySelectorAll(`input[name="${questionId}"]`);
+            const button = event.target;
+
+            options.forEach(opt => {
+                const label = opt.parentElement;
+                if (opt.value === correctAnswer) {
+                    label.classList.add('correct');
+                } else if (opt.checked) {
+                    label.classList.add('incorrect');
+                }
+                opt.disabled = true;
+            });
+
+            if (selected.value === correctAnswer) {
+                feedback.textContent = '✓ Correct! Well done!';
+                feedback.className = 'feedback correct show';
+                scores[section]++;
+            } else {
+                feedback.textContent = '✗ Incorrect. The correct answer is highlighted.';
+                feedback.className = 'feedback incorrect show';
+            }
+
+            answered[section][index] = true;
+            button.disabled = true;
+            updateProgress(section);
+        }
+
+        // True/False Questions
+        function selectTF(questionId, value) {
+            const container = event.target.parentElement;
+            container.querySelectorAll('.tf-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            event.target.classList.add('selected');
+            event.target.dataset.selected = value;
+        }
+
+        function checkTF(questionId, correctAnswer, section, index) {
+            if (answered[section][index]) return;
+
+            const container = document.querySelector(`#${questionId}-feedback`).previousElementSibling;
+            const selected = container.querySelector('.tf-option.selected');
+            
+            if (!selected) {
+                alert('Please select True or False!');
+                return;
+            }
+
+            const feedback = document.getElementById(`${questionId}-feedback`);
+            const button = event.target;
+            const userAnswer = selected.dataset.selected;
+
+            container.querySelectorAll('.tf-option').forEach(opt => {
+                opt.style.pointerEvents = 'none';
+                if (opt.textContent.includes('TRUE') && correctAnswer === 'true') {
+                    opt.style.background = '#d4edda';
+                    opt.style.borderColor = '#28a745';
+                } else if (opt.textContent.includes('FALSE') && correctAnswer === 'false') {
+                    opt.style.background = '#d4edda';
+                    opt.style.borderColor = '#28a745';
+                } else if (opt.classList.contains('selected')) {
+                    opt.style.background = '#f8d7da';
+                    opt.style.borderColor = '#dc3545';
+                }
+            });
+
+            if (userAnswer === correctAnswer) {
+                feedback.textContent = '✓ Correct! Well done!';
+                feedback.className = 'feedback correct show';
+                scores[section]++;
+            } else {
+                feedback.textContent = '✗ Incorrect. The correct answer is highlighted.';
+                feedback.className = 'feedback incorrect show';
+            }
+
+            answered[section][index] = true;
+            button.disabled = true;
+            updateProgress(section);
+        }
+
+        // Matching Questions
+        function selectMatch(element, value) {
+            if (element.classList.contains('matched')) return;
+
+            if (selectedMatch) {
+                selectedMatch.classList.remove('selected');
+            }
+
+            element.classList.add('selected');
+            selectedMatch = element;
+
+            const dropZones = element.closest('.question-container').querySelectorAll('.drop-zone');
+            dropZones.forEach(zone => {
+                zone.onclick = () => placeMatch(zone, value, element);
+            });
+        }
+
+        function placeMatch(zone, value, element) {
+            if (zone.classList.contains('has-item')) return;
+
+            zone.textContent = element.textContent;
+            zone.classList.add('has-item');
+            zone.dataset.placed = value;
+            element.classList.add('matched');
+            selectedMatch = null;
+
+            zone.onclick = null;
+        }
+
+        function checkMatching(questionId, section, index) {
+            if (answered[section][index]) return;
+
+            const container = document.getElementById(`${questionId}-feedback`).previousElementSibling;
+            const dropZones = container.querySelectorAll('.drop-zone');
+            const feedback = document.getElementById(`${questionId}-feedback`);
+            const button = event.target;
+
+            let allFilled = true;
+            let allCorrect = true;
+
+            dropZones.forEach(zone => {
+                if (!zone.dataset.placed) {
+                    allFilled = false;
+                } else if (zone.dataset.placed !== zone.dataset.match) {
+                    allCorrect = false;
+                    zone.style.background = '#f8d7da';
+                    zone.style.borderColor = '#dc3545';
+                } else {
+                    zone.style.background = '#d4edda';
+                    zone.style.borderColor = '#28a745';
+                }
+            });
+
+            if (!allFilled) {
+                alert('Please match all items!');
+                return;
+            }
+
+            if (allCorrect) {
+                feedback.textContent = '✓ Correct! All matches are perfect!';
+                feedback.className = 'feedback correct show';
+                scores[section]++;
+            } else {
+                feedback.textContent = '✗ Some matches are incorrect. Correct answers are shown in green.';
+                feedback.className = 'feedback incorrect show';
+            }
+
+            answered[section][index] = true;
+            button.disabled = true;
+            container.querySelectorAll('.matching-item').forEach(item => {
+                item.style.pointerEvents = 'none';
+            });
+            updateProgress(section);
+        }
+
+        // Cloze/Drag-and-Drop Questions
+        function setupDragAndDrop() {
+            document.querySelectorAll('.draggable-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const blank = this.closest('.question-container').querySelector('.blank');
+                    const bank = this.closest('.draggable-bank');
+                    
+                    if (blank.dataset.filled) {
+                        const oldItem = document.createElement('span');
+                        oldItem.className = 'draggable-item';
+                        oldItem.draggable = true;
+                        oldItem.textContent = blank.textContent;
+                        oldItem.dataset.value = blank.dataset.value;
+                        bank.appendChild(oldItem);
+                        setupDragAndDrop();
+                    }
+
+                    blank.textContent = this.textContent;
+                    blank.dataset.value = this.dataset.value;
+                    blank.dataset.filled = 'true';
+                    this.remove();
+                });
+            });
+        }
+
+        function checkCloze(questionId, correctAnswer, section, index) {
+            if (answered[section][index]) return;
+
+            const blank = document.getElementById(`${questionId.replace('q', 'blank-')}`);
+            const feedback = document.getElementById(`${questionId}-feedback`);
+            const button = event.target;
+
+            if (!blank.dataset.filled) {
+                alert('Please fill in the blank!');
+                return;
+            }
+
+            if (blank.dataset.value === correctAnswer) {
+                feedback.textContent = '✓ Correct! Well done!';
+                feedback.className = 'feedback correct show';
+                blank.style.borderColor = '#28a745';
+                blank.style.background = '#d4edda';
+                scores[section]++;
+            } else {
+                feedback.textContent = `✗ Incorrect. The correct answer is: ${correctAnswer}`;
+                feedback.className = 'feedback incorrect show';
+                blank.style.borderColor = '#dc3545';
+                blank.style.background = '#f8d7da';
+            }
+
+            answered[section][index] = true;
+            button.disabled = true;
+            const bank = document.getElementById(`${questionId}-bank`);
+            bank.querySelectorAll('.draggable-item').forEach(item => {
+                item.style.pointerEvents = 'none';
+            });
+            updateProgress(section);
+        }
+
+        // Progress Updates
+        function updateProgress(section) {
+            const total = answered[section].length;
+            const completed = answered[section].filter(a => a).length;
+            const percentage = (completed / total) * 100;
+
+            document.getElementById(`${section}-progress`).style.width = percentage + '%';
+            document.getElementById(`${section}-score`).textContent = `Score: ${scores[section]}/${total}`;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            setupDragAndDrop();
+        });
+    </script>
+</body>
+</html>
