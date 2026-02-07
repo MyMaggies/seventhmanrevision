@@ -195,6 +195,7 @@
         .option input[type="radio"] {
             margin-right: 12px;
             cursor: pointer;
+            pointer-events: none;
         }
 
         .option.correct {
@@ -591,19 +592,19 @@
                     What happens to K during the typhoon?
                 </div>
                 <div class="options">
-                    <label class="option" onclick="checkMC('plot-q1', 'B', 0)">
+                    <label class="option" onclick="checkMC('plot', 0, 'B', this)">
                         <input type="radio" name="plot-q1" value="A">
                         He runs away with the narrator
                     </label>
-                    <label class="option" onclick="checkMC('plot-q1', 'B', 0)">
+                    <label class="option" onclick="checkMC('plot', 0, 'B', this)">
                         <input type="radio" name="plot-q1" value="B">
                         He is swept away by the wave and drowns
                     </label>
-                    <label class="option" onclick="checkMC('plot-q1', 'B', 0)">
+                    <label class="option" onclick="checkMC('plot', 0, 'B', this)">
                         <input type="radio" name="plot-q1" value="C">
                         He stays safely at home
                     </label>
-                    <label class="option" onclick="checkMC('plot-q1', 'B', 0)">
+                    <label class="option" onclick="checkMC('plot', 0, 'B', this)">
                         <input type="radio" name="plot-q1" value="D">
                         He saves the narrator from the wave
                     </label>
@@ -618,10 +619,10 @@
                     The narrator stays in his hometown after K's death.
                 </div>
                 <div class="true-false-container">
-                    <div class="tf-option" onclick="checkTrueFalse('plot-q2', 'false', 'true', 1)">
+                    <div class="tf-option" onclick="checkTrueFalse('plot', 1, 'false', 'true', this)">
                         ✓ TRUE
                     </div>
-                    <div class="tf-option" onclick="checkTrueFalse('plot-q2', 'false', 'false', 1)">
+                    <div class="tf-option" onclick="checkTrueFalse('plot', 1, 'false', 'false', this)">
                         ✗ FALSE
                     </div>
                 </div>
@@ -635,19 +636,19 @@
                     How long does the narrator avoid the ocean?
                 </div>
                 <div class="options">
-                    <label class="option" onclick="checkMC('plot-q3', 'C', 2)">
+                    <label class="option" onclick="checkMC('plot', 2, 'C', this)">
                         <input type="radio" name="plot-q3" value="A">
                         10 years
                     </label>
-                    <label class="option" onclick="checkMC('plot-q3', 'C', 2)">
+                    <label class="option" onclick="checkMC('plot', 2, 'C', this)">
                         <input type="radio" name="plot-q3" value="B">
                         20 years
                     </label>
-                    <label class="option" onclick="checkMC('plot-q3', 'C', 2)">
+                    <label class="option" onclick="checkMC('plot', 2, 'C', this)">
                         <input type="radio" name="plot-q3" value="C">
                         40 years
                     </label>
-                    <label class="option" onclick="checkMC('plot-q3', 'C', 2)">
+                    <label class="option" onclick="checkMC('plot', 2, 'C', this)">
                         <input type="radio" name="plot-q3" value="D">
                         5 years
                     </label>
@@ -662,12 +663,12 @@
                     Complete the sentence by clicking a word below, then clicking the blank:
                 </div>
                 <div class="cloze-sentence">
-                    The narrator finally returns to the beach after discovering K's <span class="blank" id="plot-q4-blank" data-question="plot-q4">_____</span>.
+                    The narrator finally returns to the beach after discovering K's <span class="blank" id="plot-q4-blank" onclick="placeWord('plot', 3, 'paintings', this)">_____</span>.
                 </div>
                 <div class="draggable-bank" id="plot-q4-bank">
-                    <span class="draggable-item" data-value="paintings" onclick="selectWord(this, 'plot-q4', 3)">paintings</span>
-                    <span class="draggable-item" data-value="letters" onclick="selectWord(this, 'plot-q4', 3)">letters</span>
-                    <span class="draggable-item" data-value="diary" onclick="selectWord(this, 'plot-q4', 3)">diary</span>
+                    <span class="draggable-item" onclick="selectWord('plot', 3, 'paintings', this)">paintings</span>
+                    <span class="draggable-item" onclick="selectWord('plot', 3, 'letters', this)">letters</span>
+                    <span class="draggable-item" onclick="selectWord('plot', 3, 'diary', this)">diary</span>
                 </div>
                 <div class="feedback" id="plot-q4-feedback"></div>
             </div>
@@ -679,19 +680,19 @@
                     What does the narrator realize about his memory of K in the wave?
                 </div>
                 <div class="options">
-                    <label class="option" onclick="checkMC('plot-q5', 'B', 4)">
+                    <label class="option" onclick="checkMC('plot', 4, 'B', this)">
                         <input type="radio" name="plot-q5" value="A">
                         K was actually smiling happily
                     </label>
-                    <label class="option" onclick="checkMC('plot-q5', 'B', 4)">
+                    <label class="option" onclick="checkMC('plot', 4, 'B', this)">
                         <input type="radio" name="plot-q5" value="B">
                         His fear had distorted what really happened
                     </label>
-                    <label class="option" onclick="checkMC('plot-q5', 'B', 4)">
+                    <label class="option" onclick="checkMC('plot', 4, 'B', this)">
                         <input type="radio" name="plot-q5" value="C">
                         K was angry at him
                     </label>
-                    <label class="option" onclick="checkMC('plot-q5', 'B', 4)">
+                    <label class="option" onclick="checkMC('plot', 4, 'B', this)">
                         <input type="radio" name="plot-q5" value="D">
                         He never saw K in the wave
                     </label>
@@ -724,34 +725,34 @@
             <div class="score-display" id="characters-score">Score: 0/5</div>
 
             <!-- Q1: MC -->
-            <div class="question-container" id="char-q1-container">
+            <div class="question-container" id="characters-q1-container">
                 <div class="question-text">
                     <span class="question-number">Q1</span>
                     What special talent did K have?
                 </div>
                 <div class="options">
-                    <label class="option" onclick="checkMC('char-q1', 'C', 0)">
-                        <input type="radio" name="char-q1" value="A">
+                    <label class="option" onclick="checkMC('characters', 0, 'C', this)">
+                        <input type="radio" name="characters-q1" value="A">
                         Playing music
                     </label>
-                    <label class="option" onclick="checkMC('char-q1', 'C', 0)">
-                        <input type="radio" name="char-q1" value="B">
+                    <label class="option" onclick="checkMC('characters', 0, 'C', this)">
+                        <input type="radio" name="characters-q1" value="B">
                         Writing poetry
                     </label>
-                    <label class="option" onclick="checkMC('char-q1', 'C', 0)">
-                        <input type="radio" name="char-q1" value="C">
+                    <label class="option" onclick="checkMC('characters', 0, 'C', this)">
+                        <input type="radio" name="characters-q1" value="C">
                         Painting seascapes
                     </label>
-                    <label class="option" onclick="checkMC('char-q1', 'C', 0)">
-                        <input type="radio" name="char-q1" value="D">
+                    <label class="option" onclick="checkMC('characters', 0, 'C', this)">
+                        <input type="radio" name="characters-q1" value="D">
                         Swimming
                     </label>
                 </div>
-                <div class="feedback" id="char-q1-feedback"></div>
+                <div class="feedback" id="characters-q1-feedback"></div>
             </div>
 
             <!-- Q2: Matching -->
-            <div class="question-container" id="char-q2-container">
+            <div class="question-container" id="characters-q2-container">
                 <div class="question-text">
                     <span class="question-number">Q2</span>
                     Match the character to their description:
@@ -759,86 +760,86 @@
                 <div class="matching-instruction">
                     Click an option below, then click the box where it belongs
                 </div>
-                <div id="char-q2-matching">
+                <div id="characters-q2-matching">
                     <div style="margin: 15px 0;">
                         <strong>Seventh Man:</strong>
-                        <div class="drop-zone" data-match="survivor" data-question="char-q2" onclick="placeMatchClick(this, 1)">Click an option then click here</div>
+                        <div class="drop-zone" data-match="survivor" onclick="placeMatchClick('characters', 1, 'survivor', this)">Click an option then click here</div>
                     </div>
                     <div style="margin: 15px 0;">
                         <strong>K:</strong>
-                        <div class="drop-zone" data-match="artist" data-question="char-q2" onclick="placeMatchClick(this, 1)">Click an option then click here</div>
+                        <div class="drop-zone" data-match="artist" onclick="placeMatchClick('characters', 1, 'artist', this)">Click an option then click here</div>
                     </div>
                     <div style="display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap;">
-                        <div class="matching-item" data-value="artist" onclick="selectMatching(this, 'char-q2')">
+                        <div class="matching-item" onclick="selectMatching('characters', 1, 'artist', this)">
                             Frail, talented artist
                         </div>
-                        <div class="matching-item" data-value="survivor" onclick="selectMatching(this, 'char-q2')">
+                        <div class="matching-item" onclick="selectMatching('characters', 1, 'survivor', this)">
                             Guilt-ridden survivor, mid-50s
                         </div>
                     </div>
                 </div>
-                <div class="feedback" id="char-q2-feedback"></div>
+                <div class="feedback" id="characters-q2-feedback"></div>
             </div>
 
             <!-- Q3: True/False -->
-            <div class="question-container" id="char-q3-container">
+            <div class="question-container" id="characters-q3-container">
                 <div class="question-text">
                     <span class="question-number">Q3</span>
                     K had a speech impediment that made others underestimate him.
                 </div>
                 <div class="true-false-container">
-                    <div class="tf-option" onclick="checkTrueFalse('char-q3', 'true', 'true', 2)">
+                    <div class="tf-option" onclick="checkTrueFalse('characters', 2, 'true', 'true', this)">
                         ✓ TRUE
                     </div>
-                    <div class="tf-option" onclick="checkTrueFalse('char-q3', 'true', 'false', 2)">
+                    <div class="tf-option" onclick="checkTrueFalse('characters', 2, 'true', 'false', this)">
                         ✗ FALSE
                     </div>
                 </div>
-                <div class="feedback" id="char-q3-feedback"></div>
+                <div class="feedback" id="characters-q3-feedback"></div>
             </div>
 
             <!-- Q4: MC -->
-            <div class="question-container" id="char-q4-container">
+            <div class="question-container" id="characters-q4-container">
                 <div class="question-text">
                     <span class="question-number">Q4</span>
                     How did the narrator feel about K?
                 </div>
                 <div class="options">
-                    <label class="option" onclick="checkMC('char-q4', 'C', 3)">
-                        <input type="radio" name="char-q4" value="A">
+                    <label class="option" onclick="checkMC('characters', 3, 'C', this)">
+                        <input type="radio" name="characters-q4" value="A">
                         He was jealous of K's talent
                     </label>
-                    <label class="option" onclick="checkMC('char-q4', 'C', 3)">
-                        <input type="radio" name="char-q4" value="B">
+                    <label class="option" onclick="checkMC('characters', 3, 'C', this)">
+                        <input type="radio" name="characters-q4" value="B">
                         He barely knew K
                     </label>
-                    <label class="option" onclick="checkMC('char-q4', 'C', 3)">
-                        <input type="radio" name="char-q4" value="C">
+                    <label class="option" onclick="checkMC('characters', 3, 'C', this)">
+                        <input type="radio" name="characters-q4" value="C">
                         He protected K like a little brother
                     </label>
-                    <label class="option" onclick="checkMC('char-q4', 'C', 3)">
-                        <input type="radio" name="char-q4" value="D">
+                    <label class="option" onclick="checkMC('characters', 3, 'C', this)">
+                        <input type="radio" name="characters-q4" value="D">
                         He disliked K
                     </label>
                 </div>
-                <div class="feedback" id="char-q4-feedback"></div>
+                <div class="feedback" id="characters-q4-feedback"></div>
             </div>
 
             <!-- Q5: Cloze -->
-            <div class="question-container" id="char-q5-container">
+            <div class="question-container" id="characters-q5-container">
                 <div class="question-text">
                     <span class="question-number">Q5</span>
                     Complete the sentence by clicking a word below, then clicking the blank:
                 </div>
                 <div class="cloze-sentence">
-                    The narrator and K were like <span class="blank" id="char-q5-blank" data-question="char-q5">_____</span> and never fought during their friendship.
+                    The narrator and K were like <span class="blank" id="characters-q5-blank" onclick="placeWord('characters', 4, 'brothers', this)">_____</span> and never fought during their friendship.
                 </div>
-                <div class="draggable-bank" id="char-q5-bank">
-                    <span class="draggable-item" data-value="brothers" onclick="selectWord(this, 'char-q5', 4)">brothers</span>
-                    <span class="draggable-item" data-value="strangers" onclick="selectWord(this, 'char-q5', 4)">strangers</span>
-                    <span class="draggable-item" data-value="rivals" onclick="selectWord(this, 'char-q5', 4)">rivals</span>
+                <div class="draggable-bank" id="characters-q5-bank">
+                    <span class="draggable-item" onclick="selectWord('characters', 4, 'brothers', this)">brothers</span>
+                    <span class="draggable-item" onclick="selectWord('characters', 4, 'strangers', this)">strangers</span>
+                    <span class="draggable-item" onclick="selectWord('characters', 4, 'rivals', this)">rivals</span>
                 </div>
-                <div class="feedback" id="char-q5-feedback"></div>
+                <div class="feedback" id="characters-q5-feedback"></div>
             </div>
 
             <div class="section-nav">
@@ -872,10 +873,10 @@
                     The frame story takes place during the daytime.
                 </div>
                 <div class="true-false-container">
-                    <div class="tf-option" onclick="checkTrueFalse('setting-q1', 'false', 'true', 0)">
+                    <div class="tf-option" onclick="checkTrueFalse('setting', 0, 'false', 'true', this)">
                         ✓ TRUE
                     </div>
-                    <div class="tf-option" onclick="checkTrueFalse('setting-q1', 'false', 'false', 0)">
+                    <div class="tf-option" onclick="checkTrueFalse('setting', 0, 'false', 'false', this)">
                         ✗ FALSE
                     </div>
                 </div>
@@ -889,19 +890,19 @@
                     Where does the narrator move after K's death?
                 </div>
                 <div class="options">
-                    <label class="option" onclick="checkMC('setting-q2', 'D', 1)">
+                    <label class="option" onclick="checkMC('setting', 1, 'D', this)">
                         <input type="radio" name="setting-q2" value="A">
                         Tokyo
                     </label>
-                    <label class="option" onclick="checkMC('setting-q2', 'D', 1)">
+                    <label class="option" onclick="checkMC('setting', 1, 'D', this)">
                         <input type="radio" name="setting-q2" value="B">
                         Another beach town
                     </label>
-                    <label class="option" onclick="checkMC('setting-q2', 'D', 1)">
+                    <label class="option" onclick="checkMC('setting', 1, 'D', this)">
                         <input type="radio" name="setting-q2" value="C">
                         He stays in his hometown
                     </label>
-                    <label class="option" onclick="checkMC('setting-q2', 'D', 1)">
+                    <label class="option" onclick="checkMC('setting', 1, 'D', this)">
                         <input type="radio" name="setting-q2" value="D">
                         Nagano mountains
                     </label>
@@ -916,12 +917,12 @@
                     Complete the sentence by clicking a word below, then clicking the blank:
                 </div>
                 <div class="cloze-sentence">
-                    The tragic event happens during the calm <span class="blank" id="setting-q3-blank" data-question="setting-q3">_____</span> of the typhoon.
+                    The tragic event happens during the calm <span class="blank" id="setting-q3-blank" onclick="placeWord('setting', 2, 'eye', this)">_____</span> of the typhoon.
                 </div>
                 <div class="draggable-bank" id="setting-q3-bank">
-                    <span class="draggable-item" data-value="eye" onclick="selectWord(this, 'setting-q3', 2)">eye</span>
-                    <span class="draggable-item" data-value="beginning" onclick="selectWord(this, 'setting-q3', 2)">beginning</span>
-                    <span class="draggable-item" data-value="end" onclick="selectWord(this, 'setting-q3', 2)">end</span>
+                    <span class="draggable-item" onclick="selectWord('setting', 2, 'eye', this)">eye</span>
+                    <span class="draggable-item" onclick="selectWord('setting', 2, 'beginning', this)">beginning</span>
+                    <span class="draggable-item" onclick="selectWord('setting', 2, 'end', this)">end</span>
                 </div>
                 <div class="feedback" id="setting-q3-feedback"></div>
             </div>
@@ -933,19 +934,19 @@
                     What is the mood during the typhoon scene?
                 </div>
                 <div class="options">
-                    <label class="option" onclick="checkMC('setting-q4', 'B', 3)">
+                    <label class="option" onclick="checkMC('setting', 3, 'B', this)">
                         <input type="radio" name="setting-q4" value="A">
                         Happy and exciting
                     </label>
-                    <label class="option" onclick="checkMC('setting-q4', 'B', 3)">
+                    <label class="option" onclick="checkMC('setting', 3, 'B', this)">
                         <input type="radio" name="setting-q4" value="B">
                         Eerie calm shifting to terrifying
                     </label>
-                    <label class="option" onclick="checkMC('setting-q4', 'B', 3)">
+                    <label class="option" onclick="checkMC('setting', 3, 'B', this)">
                         <input type="radio" name="setting-q4" value="C">
                         Peaceful and relaxing
                     </label>
-                    <label class="option" onclick="checkMC('setting-q4', 'B', 3)">
+                    <label class="option" onclick="checkMC('setting', 3, 'B', this)">
                         <input type="radio" name="setting-q4" value="D">
                         Boring and uneventful
                     </label>
@@ -965,17 +966,17 @@
                 <div id="setting-q5-matching">
                     <div style="margin: 15px 0;">
                         <strong>Beach town:</strong>
-                        <div class="drop-zone" data-match="trauma" data-question="setting-q5" onclick="placeMatchClick(this, 4)">Click an option then click here</div>
+                        <div class="drop-zone" data-match="trauma" onclick="placeMatchClick('setting', 4, 'trauma', this)">Click an option then click here</div>
                     </div>
                     <div style="margin: 15px 0;">
                         <strong>Nagano mountains:</strong>
-                        <div class="drop-zone" data-match="escape" data-question="setting-q5" onclick="placeMatchClick(this, 4)">Click an option then click here</div>
+                        <div class="drop-zone" data-match="escape" onclick="placeMatchClick('setting', 4, 'escape', this)">Click an option then click here</div>
                     </div>
                     <div style="display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap;">
-                        <div class="matching-item" data-value="escape" onclick="selectMatching(this, 'setting-q5')">
+                        <div class="matching-item" onclick="selectMatching('setting', 4, 'escape', this)">
                             Where narrator escapes from water
                         </div>
-                        <div class="matching-item" data-value="trauma" onclick="selectMatching(this, 'setting-q5')">
+                        <div class="matching-item" onclick="selectMatching('setting', 4, 'trauma', this)">
                             Where traumatic event occurred
                         </div>
                     </div>
@@ -1013,19 +1014,19 @@
                     What is the main message about fear in the story?
                 </div>
                 <div class="options">
-                    <label class="option" onclick="checkMC('themes-q1', 'B', 0)">
+                    <label class="option" onclick="checkMC('themes', 0, 'B', this)">
                         <input type="radio" name="themes-q1" value="A">
                         Fear is not real
                     </label>
-                    <label class="option" onclick="checkMC('themes-q1', 'B', 0)">
+                    <label class="option" onclick="checkMC('themes', 0, 'B', this)">
                         <input type="radio" name="themes-q1" value="B">
                         Avoiding fear is worse than fear itself
                     </label>
-                    <label class="option" onclick="checkMC('themes-q1', 'B', 0)">
+                    <label class="option" onclick="checkMC('themes', 0, 'B', this)">
                         <input type="radio" name="themes-q1" value="C">
                         Fear always goes away with time
                     </label>
-                    <label class="option" onclick="checkMC('themes-q1', 'B', 0)">
+                    <label class="option" onclick="checkMC('themes', 0, 'B', this)">
                         <input type="radio" name="themes-q1" value="D">
                         Fear should be ignored
                     </label>
@@ -1040,12 +1041,12 @@
                     Complete the sentence by clicking a word below, then clicking the blank:
                 </div>
                 <div class="cloze-sentence">
-                    The narrator's <span class="blank" id="themes-q2-blank" data-question="themes-q2">_____</span> prevents him from marrying or returning home for 40 years.
+                    The narrator's <span class="blank" id="themes-q2-blank" onclick="placeWord('themes', 1, 'guilt', this)">_____</span> prevents him from marrying or returning home for 40 years.
                 </div>
                 <div class="draggable-bank" id="themes-q2-bank">
-                    <span class="draggable-item" data-value="guilt" onclick="selectWord(this, 'themes-q2', 1)">guilt</span>
-                    <span class="draggable-item" data-value="anger" onclick="selectWord(this, 'themes-q2', 1)">anger</span>
-                    <span class="draggable-item" data-value="happiness" onclick="selectWord(this, 'themes-q2', 1)">happiness</span>
+                    <span class="draggable-item" onclick="selectWord('themes', 1, 'guilt', this)">guilt</span>
+                    <span class="draggable-item" onclick="selectWord('themes', 1, 'anger', this)">anger</span>
+                    <span class="draggable-item" onclick="selectWord('themes', 1, 'happiness', this)">happiness</span>
                 </div>
                 <div class="feedback" id="themes-q2-feedback"></div>
             </div>
@@ -1057,10 +1058,10 @@
                     The story suggests that losing a close friend means losing part of yourself.
                 </div>
                 <div class="true-false-container">
-                    <div class="tf-option" onclick="checkTrueFalse('themes-q3', 'true', 'true', 2)">
+                    <div class="tf-option" onclick="checkTrueFalse('themes', 2, 'true', 'true', this)">
                         ✓ TRUE
                     </div>
-                    <div class="tf-option" onclick="checkTrueFalse('themes-q3', 'true', 'false', 2)">
+                    <div class="tf-option" onclick="checkTrueFalse('themes', 2, 'true', 'false', this)">
                         ✗ FALSE
                     </div>
                 </div>
@@ -1074,19 +1075,19 @@
                     What does the narrator say about "precious years"?
                 </div>
                 <div class="options">
-                    <label class="option" onclick="checkMC('themes-q4', 'D', 3)">
+                    <label class="option" onclick="checkMC('themes', 3, 'D', this)">
                         <input type="radio" name="themes-q4" value="A">
                         They can easily be recovered
                     </label>
-                    <label class="option" onclick="checkMC('themes-q4', 'D', 3)">
+                    <label class="option" onclick="checkMC('themes', 3, 'D', this)">
                         <input type="radio" name="themes-q4" value="B">
                         They don't matter much
                     </label>
-                    <label class="option" onclick="checkMC('themes-q4', 'D', 3)">
+                    <label class="option" onclick="checkMC('themes', 3, 'D', this)">
                         <input type="radio" name="themes-q4" value="C">
                         They were happy years
                     </label>
-                    <label class="option" onclick="checkMC('themes-q4', 'D', 3)">
+                    <label class="option" onclick="checkMC('themes', 3, 'D', this)">
                         <input type="radio" name="themes-q4" value="D">
                         They can never be replaced
                     </label>
@@ -1106,17 +1107,17 @@
                 <div id="themes-q5-matching">
                     <div style="margin: 15px 0;">
                         <strong>Fear & Trauma:</strong>
-                        <div class="drop-zone" data-match="avoidance" data-question="themes-q5" onclick="placeMatchClick(this, 4)">Click an option then click here</div>
+                        <div class="drop-zone" data-match="avoidance" onclick="placeMatchClick('themes', 4, 'avoidance', this)">Click an option then click here</div>
                     </div>
                     <div style="margin: 15px 0;">
                         <strong>Friendship & Loss:</strong>
-                        <div class="drop-zone" data-match="connection" data-question="themes-q5" onclick="placeMatchClick(this, 4)">Click an option then click here</div>
+                        <div class="drop-zone" data-match="connection" onclick="placeMatchClick('themes', 4, 'connection', this)">Click an option then click here</div>
                     </div>
                     <div style="display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap;">
-                        <div class="matching-item" data-value="connection" onclick="selectMatching(this, 'themes-q5')">
+                        <div class="matching-item" onclick="selectMatching('themes', 4, 'connection', this)">
                             Deep connection affects identity
                         </div>
-                        <div class="matching-item" data-value="avoidance" onclick="selectMatching(this, 'themes-q5')">
+                        <div class="matching-item" onclick="selectMatching('themes', 4, 'avoidance', this)">
                             Avoidance controls your life
                         </div>
                     </div>
@@ -1154,19 +1155,19 @@
                     What does the wave symbolize?
                 </div>
                 <div class="options">
-                    <label class="option" onclick="checkMC('symbols-q1', 'C', 0)">
+                    <label class="option" onclick="checkMC('symbols', 0, 'C', this)">
                         <input type="radio" name="symbols-q1" value="A">
                         The beauty of nature
                     </label>
-                    <label class="option" onclick="checkMC('symbols-q1', 'C', 0)">
+                    <label class="option" onclick="checkMC('symbols', 0, 'C', this)">
                         <input type="radio" name="symbols-q1" value="B">
                         Childhood memories
                     </label>
-                    <label class="option" onclick="checkMC('symbols-q1', 'C', 0)">
+                    <label class="option" onclick="checkMC('symbols', 0, 'C', this)">
                         <input type="radio" name="symbols-q1" value="C">
                         Fear itself - overwhelming and powerful
                     </label>
-                    <label class="option" onclick="checkMC('symbols-q1', 'C', 0)">
+                    <label class="option" onclick="checkMC('symbols', 0, 'C', this)">
                         <input type="radio" name="symbols-q1" value="D">
                         Friendship
                     </label>
@@ -1181,10 +1182,10 @@
                     K's paintings help the narrator begin his healing process.
                 </div>
                 <div class="true-false-container">
-                    <div class="tf-option" onclick="checkTrueFalse('symbols-q2', 'true', 'true', 1)">
+                    <div class="tf-option" onclick="checkTrueFalse('symbols', 1, 'true', 'true', this)">
                         ✓ TRUE
                     </div>
-                    <div class="tf-option" onclick="checkTrueFalse('symbols-q2', 'true', 'false', 1)">
+                    <div class="tf-option" onclick="checkTrueFalse('symbols', 1, 'true', 'false', this)">
                         ✗ FALSE
                     </div>
                 </div>
@@ -1203,17 +1204,17 @@
                 <div id="symbols-q3-matching">
                     <div style="margin: 15px 0;">
                         <strong>Typhoon's calm eye:</strong>
-                        <div class="drop-zone" data-match="false-safety" data-question="symbols-q3" onclick="placeMatchClick(this, 2)">Click an option then click here</div>
+                        <div class="drop-zone" data-match="false-safety" onclick="placeMatchClick('symbols', 2, 'false-safety', this)">Click an option then click here</div>
                     </div>
                     <div style="margin: 15px 0;">
                         <strong>K's paintings:</strong>
-                        <div class="drop-zone" data-match="healing" data-question="symbols-q3" onclick="placeMatchClick(this, 2)">Click an option then click here</div>
+                        <div class="drop-zone" data-match="healing" onclick="placeMatchClick('symbols', 2, 'healing', this)">Click an option then click here</div>
                     </div>
                     <div style="display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap;">
-                        <div class="matching-item" data-value="healing" onclick="selectMatching(this, 'symbols-q3')">
+                        <div class="matching-item" onclick="selectMatching('symbols', 2, 'healing', this)">
                             Memory and healing
                         </div>
-                        <div class="matching-item" data-value="false-safety" onclick="selectMatching(this, 'symbols-q3')">
+                        <div class="matching-item" onclick="selectMatching('symbols', 2, 'false-safety', this)">
                             False safety before danger
                         </div>
                     </div>
@@ -1228,12 +1229,12 @@
                     Complete the sentence by clicking a word below, then clicking the blank:
                 </div>
                 <div class="cloze-sentence">
-                    When the narrator finally walks into the <span class="blank" id="symbols-q4-blank" data-question="symbols-q4">_____</span> at the end, it symbolizes facing his fear.
+                    When the narrator finally walks into the <span class="blank" id="symbols-q4-blank" onclick="placeWord('symbols', 3, 'surf', this)">_____</span> at the end, it symbolizes facing his fear.
                 </div>
                 <div class="draggable-bank" id="symbols-q4-bank">
-                    <span class="draggable-item" data-value="surf" onclick="selectWord(this, 'symbols-q4', 3)">surf</span>
-                    <span class="draggable-item" data-value="house" onclick="selectWord(this, 'symbols-q4', 3)">house</span>
-                    <span class="draggable-item" data-value="forest" onclick="selectWord(this, 'symbols-q4', 3)">forest</span>
+                    <span class="draggable-item" onclick="selectWord('symbols', 3, 'surf', this)">surf</span>
+                    <span class="draggable-item" onclick="selectWord('symbols', 3, 'house', this)">house</span>
+                    <span class="draggable-item" onclick="selectWord('symbols', 3, 'forest', this)">forest</span>
                 </div>
                 <div class="feedback" id="symbols-q4-feedback"></div>
             </div>
@@ -1245,19 +1246,19 @@
                     What do K's paintings show about the beach?
                 </div>
                 <div class="options">
-                    <label class="option" onclick="checkMC('symbols-q5', 'B', 4)">
+                    <label class="option" onclick="checkMC('symbols', 4, 'B', this)">
                         <input type="radio" name="symbols-q5" value="A">
                         It is a dangerous place
                     </label>
-                    <label class="option" onclick="checkMC('symbols-q5', 'B', 4)">
+                    <label class="option" onclick="checkMC('symbols', 4, 'B', this)">
                         <input type="radio" name="symbols-q5" value="B">
                         It is beautiful, not just frightening
                     </label>
-                    <label class="option" onclick="checkMC('symbols-q5', 'B', 4)">
+                    <label class="option" onclick="checkMC('symbols', 4, 'B', this)">
                         <input type="radio" name="symbols-q5" value="C">
                         It should be avoided forever
                     </label>
-                    <label class="option" onclick="checkMC('symbols-q5', 'B', 4)">
+                    <label class="option" onclick="checkMC('symbols', 4, 'B', this)">
                         <input type="radio" name="symbols-q5" value="D">
                         It has changed completely
                     </label>
@@ -1297,19 +1298,19 @@
                     "The waves were alive and planning to grab me" is an example of:
                 </div>
                 <div class="options">
-                    <label class="option" onclick="checkMC('literary-q1', 'C', 0)">
+                    <label class="option" onclick="checkMC('literary', 0, 'C', this)">
                         <input type="radio" name="literary-q1" value="A">
                         Metaphor
                     </label>
-                    <label class="option" onclick="checkMC('literary-q1', 'C', 0)">
+                    <label class="option" onclick="checkMC('literary', 0, 'C', this)">
                         <input type="radio" name="literary-q1" value="B">
                         Simile
                     </label>
-                    <label class="option" onclick="checkMC('literary-q1', 'C', 0)">
+                    <label class="option" onclick="checkMC('literary', 0, 'C', this)">
                         <input type="radio" name="literary-q1" value="C">
                         Personification
                     </label>
-                    <label class="option" onclick="checkMC('literary-q1', 'C', 0)">
+                    <label class="option" onclick="checkMC('literary', 0, 'C', this)">
                         <input type="radio" name="literary-q1" value="D">
                         Imagery
                     </label>
@@ -1329,17 +1330,17 @@
                 <div id="literary-q2-matching">
                     <div style="margin: 15px 0;">
                         <strong>"Wave LIKE a huge snake":</strong>
-                        <div class="drop-zone" data-match="simile" data-question="literary-q2" onclick="placeMatchClick(this, 1)">Click an option then click here</div>
+                        <div class="drop-zone" data-match="simile" onclick="placeMatchClick('literary', 1, 'simile', this)">Click an option then click here</div>
                     </div>
                     <div style="margin: 15px 0;">
                         <strong>"Something ominous" (hints danger):</strong>
-                        <div class="drop-zone" data-match="foreshadowing" data-question="literary-q2" onclick="placeMatchClick(this, 1)">Click an option then click here</div>
+                        <div class="drop-zone" data-match="foreshadowing" onclick="placeMatchClick('literary', 1, 'foreshadowing', this)">Click an option then click here</div>
                     </div>
                     <div style="display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap;">
-                        <div class="matching-item" data-value="foreshadowing" onclick="selectMatching(this, 'literary-q2')">
+                        <div class="matching-item" onclick="selectMatching('literary', 1, 'foreshadowing', this)">
                             Foreshadowing
                         </div>
-                        <div class="matching-item" data-value="simile" onclick="selectMatching(this, 'literary-q2')">
+                        <div class="matching-item" onclick="selectMatching('literary', 1, 'simile', this)">
                             Simile
                         </div>
                     </div>
@@ -1354,10 +1355,10 @@
                     A simile uses "like" or "as" to compare two things.
                 </div>
                 <div class="true-false-container">
-                    <div class="tf-option" onclick="checkTrueFalse('literary-q3', 'true', 'true', 2)">
+                    <div class="tf-option" onclick="checkTrueFalse('literary', 2, 'true', 'true', this)">
                         ✓ TRUE
                     </div>
-                    <div class="tf-option" onclick="checkTrueFalse('literary-q3', 'true', 'false', 2)">
+                    <div class="tf-option" onclick="checkTrueFalse('literary', 2, 'true', 'false', this)">
                         ✗ FALSE
                     </div>
                 </div>
@@ -1371,12 +1372,12 @@
                     Complete the sentence by clicking a word below, then clicking the blank:
                 </div>
                 <div class="cloze-sentence">
-                    <span class="blank" id="literary-q4-blank" data-question="literary-q4">_____</span> uses descriptive language to appeal to the five senses.
+                    <span class="blank" id="literary-q4-blank" onclick="placeWord('literary', 3, 'Imagery', this)">_____</span> uses descriptive language to appeal to the five senses.
                 </div>
                 <div class="draggable-bank" id="literary-q4-bank">
-                    <span class="draggable-item" data-value="Imagery" onclick="selectWord(this, 'literary-q4', 3)">Imagery</span>
-                    <span class="draggable-item" data-value="Metaphor" onclick="selectWord(this, 'literary-q4', 3)">Metaphor</span>
-                    <span class="draggable-item" data-value="Theme" onclick="selectWord(this, 'literary-q4', 3)">Theme</span>
+                    <span class="draggable-item" onclick="selectWord('literary', 3, 'Imagery', this)">Imagery</span>
+                    <span class="draggable-item" onclick="selectWord('literary', 3, 'Metaphor', this)">Metaphor</span>
+                    <span class="draggable-item" onclick="selectWord('literary', 3, 'Theme', this)">Theme</span>
                 </div>
                 <div class="feedback" id="literary-q4-feedback"></div>
             </div>
@@ -1388,19 +1389,19 @@
                     What literary device compares the excited kids to worried adults during the typhoon?
                 </div>
                 <div class="options">
-                    <label class="option" onclick="checkMC('literary-q5', 'B', 4)">
+                    <label class="option" onclick="checkMC('literary', 4, 'B', this)">
                         <input type="radio" name="literary-q5" value="A">
                         Simile
                     </label>
-                    <label class="option" onclick="checkMC('literary-q5', 'B', 4)">
+                    <label class="option" onclick="checkMC('literary', 4, 'B', this)">
                         <input type="radio" name="literary-q5" value="B">
                         Contrast
                     </label>
-                    <label class="option" onclick="checkMC('literary-q5', 'B', 4)">
+                    <label class="option" onclick="checkMC('literary', 4, 'B', this)">
                         <input type="radio" name="literary-q5" value="C">
                         Personification
                     </label>
-                    <label class="option" onclick="checkMC('literary-q5', 'B', 4)">
+                    <label class="option" onclick="checkMC('literary', 4, 'B', this)">
                         <input type="radio" name="literary-q5" value="D">
                         Imagery
                     </label>
@@ -1417,7 +1418,7 @@
     </div>
 
     <script>
-        // Get section name from index
+        // Section management
         const sections = ['plot', 'characters', 'setting', 'themes', 'symbols', 'literary'];
         let currentSectionIndex = 0;
 
@@ -1441,7 +1442,7 @@
         };
 
         let selectedMatchingItem = null;
-        let selectedWord = null;
+        let selectedWordItem = null;
 
         // Navigation
         function showSection(sectionId, index) {
@@ -1463,12 +1464,10 @@
         }
 
         // Multiple Choice Questions
-        function checkMC(questionId, correctAnswer, index) {
-            const section = questionId.split('-')[0];
-            const container = document.getElementById(`${questionId}-container`);
-            const feedback = document.getElementById(`${questionId}-feedback`);
-            const clickedOption = event.currentTarget;
-            const selectedValue = clickedOption.querySelector('input').value;
+        function checkMC(section, index, correctAnswer, element) {
+            const container = element.closest('.question-container');
+            const feedback = container.querySelector('.feedback');
+            const selectedValue = element.querySelector('input').value;
 
             // If already answered correctly, do nothing
             if (answered[section][index]) {
@@ -1476,7 +1475,7 @@
             }
 
             if (selectedValue === correctAnswer) {
-                clickedOption.classList.add('correct');
+                element.classList.add('correct');
                 feedback.textContent = '✓ Correct! Well done!';
                 feedback.className = 'feedback correct show';
                 container.classList.add('correct');
@@ -1489,18 +1488,21 @@
                 
                 updateProgress(section);
             } else {
-                clickedOption.classList.add('incorrect');
+                element.classList.add('incorrect');
                 feedback.textContent = '✗ Incorrect. Try again!';
                 feedback.className = 'feedback incorrect show';
+                
+                // Remove incorrect styling after a moment
+                setTimeout(() => {
+                    element.classList.remove('incorrect');
+                }, 1000);
             }
         }
 
         // True/False Questions
-        function checkTrueFalse(questionId, correctAnswer, selectedValue, index) {
-            const section = questionId.split('-')[0];
-            const container = document.getElementById(`${questionId}-container`);
-            const feedback = document.getElementById(`${questionId}-feedback`);
-            const clickedOption = event.currentTarget;
+        function checkTrueFalse(section, index, correctAnswer, selectedValue, element) {
+            const container = element.closest('.question-container');
+            const feedback = container.querySelector('.feedback');
 
             // If already answered correctly, do nothing
             if (answered[section][index]) {
@@ -1508,8 +1510,8 @@
             }
 
             if (selectedValue === correctAnswer) {
-                clickedOption.classList.remove('selected');
-                clickedOption.classList.add('correct');
+                element.classList.remove('selected');
+                element.classList.add('correct');
                 feedback.textContent = '✓ Correct! Well done!';
                 feedback.className = 'feedback correct show';
                 container.classList.add('correct');
@@ -1522,19 +1524,19 @@
                 
                 updateProgress(section);
             } else {
-                clickedOption.classList.add('incorrect');
+                element.classList.add('incorrect');
                 feedback.textContent = '✗ Incorrect. Try again!';
                 feedback.className = 'feedback incorrect show';
                 
-                // Remove incorrect styling after a moment so they can try again
+                // Remove incorrect styling after a moment
                 setTimeout(() => {
-                    clickedOption.classList.remove('incorrect');
+                    element.classList.remove('incorrect');
                 }, 1000);
             }
         }
 
         // Matching Questions
-        function selectMatching(element, questionId) {
+        function selectMatching(section, index, value, element) {
             const container = element.closest('.question-container');
             
             // If already matched, do nothing
@@ -1542,7 +1544,7 @@
                 return;
             }
 
-            // Clear previous selection
+            // Clear previous selection in this container
             container.querySelectorAll('.matching-item').forEach(item => {
                 item.classList.remove('selected');
             });
@@ -1550,13 +1552,14 @@
             element.classList.add('selected');
             selectedMatchingItem = {
                 element: element,
-                value: element.dataset.value,
-                questionId: questionId
+                value: value,
+                section: section,
+                index: index
             };
         }
 
-        function placeMatchClick(dropZone, index) {
-            if (!selectedMatchingItem || selectedMatchingItem.questionId !== dropZone.dataset.question) {
+        function placeMatchClick(section, index, correctValue, dropZone) {
+            if (!selectedMatchingItem || selectedMatchingItem.section !== section || selectedMatchingItem.index !== index) {
                 return;
             }
 
@@ -1565,13 +1568,10 @@
                 return;
             }
 
-            const section = dropZone.dataset.question.split('-')[0];
-            const correctValue = dropZone.dataset.match;
             const selectedValue = selectedMatchingItem.value;
 
             dropZone.textContent = selectedMatchingItem.element.textContent;
             dropZone.classList.add('has-item');
-            dropZone.dataset.placed = selectedValue;
             selectedMatchingItem.element.classList.add('matched');
             selectedMatchingItem.element.classList.remove('selected');
 
@@ -1582,17 +1582,22 @@
                 dropZone.classList.add('incorrect');
             }
 
-            selectedMatchingItem = null;
-
-            // Check if all matches are complete
             const container = dropZone.closest('.question-container');
             const allZones = container.querySelectorAll('.drop-zone');
             const allFilled = Array.from(allZones).every(zone => zone.classList.contains('has-item'));
 
             if (allFilled) {
-                const allCorrect = Array.from(allZones).every(zone => 
-                    zone.dataset.placed === zone.dataset.match
-                );
+                const allCorrect = Array.from(allZones).every(zone => {
+                    const zoneCorrect = zone.dataset.match;
+                    const items = container.querySelectorAll('.matching-item');
+                    let placedValue = null;
+                    items.forEach(item => {
+                        if (item.textContent === zone.textContent) {
+                            placedValue = item.dataset.value || item.getAttribute('onclick').match(/'([^']+)'/g)[2].replace(/'/g, '');
+                        }
+                    });
+                    return placedValue === zoneCorrect;
+                });
 
                 const feedback = container.querySelector('.feedback');
                 
@@ -1610,35 +1615,41 @@
                     
                     updateProgress(section);
                 } else if (!allCorrect) {
-                    feedback.textContent = '✗ Some matches are incorrect. Try again! (Click incorrect boxes to clear them)';
+                    feedback.textContent = '✗ Some matches are incorrect. Click incorrect boxes to clear them and try again!';
                     feedback.className = 'feedback incorrect show';
                     
                     // Make incorrect zones clickable to clear
                     allZones.forEach(zone => {
-                        if (zone.dataset.placed !== zone.dataset.match) {
+                        if (!zone.classList.contains('correct')) {
                             zone.style.cursor = 'pointer';
                             zone.onclick = function() {
-                                // Find the matching item to re-enable
+                                const zoneText = zone.textContent;
                                 const items = container.querySelectorAll('.matching-item');
                                 items.forEach(item => {
-                                    if (item.dataset.value === zone.dataset.placed) {
+                                    if (item.textContent === zoneText) {
                                         item.classList.remove('matched');
                                     }
                                 });
                                 
                                 zone.textContent = 'Click an option then click here';
                                 zone.classList.remove('has-item', 'incorrect', 'correct');
-                                zone.dataset.placed = '';
                                 feedback.classList.remove('show');
+                                
+                                // Restore original onclick
+                                zone.onclick = function() {
+                                    placeMatchClick(section, index, correctValue, zone);
+                                };
                             };
                         }
                     });
                 }
             }
+
+            selectedMatchingItem = null;
         }
 
         // Cloze/Fill-in-the-Blank Questions
-        function selectWord(element, questionId, index) {
+        function selectWord(section, index, value, element) {
             const container = element.closest('.question-container');
             
             // If already used, do nothing
@@ -1652,28 +1663,20 @@
             });
 
             element.style.background = '#5568d3';
-            selectedWord = {
+            selectedWordItem = {
                 element: element,
-                value: element.dataset.value,
+                value: value,
                 text: element.textContent,
-                questionId: questionId,
+                section: section,
                 index: index
-            };
-
-            // Make blank clickable
-            const blank = document.getElementById(`${questionId}-blank`);
-            blank.style.cursor = 'pointer';
-            blank.onclick = function() {
-                placeWord(blank);
             };
         }
 
-        function placeWord(blank) {
-            if (!selectedWord || selectedWord.questionId !== blank.dataset.question) {
+        function placeWord(section, index, correctAnswer, blank) {
+            if (!selectedWordItem || selectedWordItem.section !== section || selectedWordItem.index !== index) {
                 return;
             }
 
-            const section = blank.dataset.question.split('-')[0];
             const container = blank.closest('.question-container');
             const feedback = container.querySelector('.feedback');
 
@@ -1682,7 +1685,7 @@
                 const oldValue = blank.dataset.value;
                 const bank = container.querySelector('.draggable-bank');
                 bank.querySelectorAll('.draggable-item').forEach(item => {
-                    if (item.dataset.value === oldValue) {
+                    if (item.textContent === blank.textContent) {
                         item.classList.remove('disabled');
                         item.style.background = '#667eea';
                     }
@@ -1690,32 +1693,20 @@
                 blank.classList.remove('correct', 'incorrect', 'disabled');
             }
 
-            blank.textContent = selectedWord.text;
-            blank.dataset.value = selectedWord.value;
+            blank.textContent = selectedWordItem.text;
+            blank.dataset.value = selectedWordItem.value;
             blank.dataset.filled = 'true';
-            selectedWord.element.classList.add('disabled');
-            selectedWord.element.style.background = '#ccc';
-
-            // Get correct answer from the blank's ID
-            const correctAnswers = {
-                'plot-q4-blank': 'paintings',
-                'char-q5-blank': 'brothers',
-                'setting-q3-blank': 'eye',
-                'themes-q2-blank': 'guilt',
-                'symbols-q4-blank': 'surf',
-                'literary-q4-blank': 'Imagery'
-            };
-
-            const correctAnswer = correctAnswers[blank.id];
+            selectedWordItem.element.classList.add('disabled');
+            selectedWordItem.element.style.background = '#ccc';
 
             // Check if correct immediately
-            if (selectedWord.value === correctAnswer && !answered[section][selectedWord.index]) {
+            if (selectedWordItem.value === correctAnswer && !answered[section][index]) {
                 blank.classList.add('correct', 'disabled');
                 feedback.textContent = '✓ Correct! Well done!';
                 feedback.className = 'feedback correct show';
                 container.classList.add('correct');
                 scores[section]++;
-                answered[section][selectedWord.index] = true;
+                answered[section][index] = true;
                 
                 // Disable all words
                 container.querySelectorAll('.draggable-item').forEach(item => {
@@ -1725,24 +1716,29 @@
                 
                 blank.onclick = null;
                 updateProgress(section);
-            } else if (selectedWord.value !== correctAnswer) {
+            } else if (selectedWordItem.value !== correctAnswer) {
                 blank.classList.add('incorrect');
                 feedback.textContent = '✗ Incorrect. Try again! (Click the blank to clear it)';
                 feedback.className = 'feedback incorrect show';
                 
-                // Allow clearing
+                // Keep onclick to allow clearing
                 blank.onclick = function() {
                     blank.textContent = '_____';
                     blank.dataset.filled = '';
                     blank.dataset.value = '';
                     blank.classList.remove('incorrect');
-                    selectedWord.element.classList.remove('disabled');
-                    selectedWord.element.style.background = '#667eea';
+                    selectedWordItem.element.classList.remove('disabled');
+                    selectedWordItem.element.style.background = '#667eea';
                     feedback.classList.remove('show');
+                    
+                    // Restore original onclick
+                    blank.onclick = function() {
+                        placeWord(section, index, correctAnswer, blank);
+                    };
                 };
             }
 
-            selectedWord = null;
+            selectedWordItem = null;
         }
 
         // Progress Updates
